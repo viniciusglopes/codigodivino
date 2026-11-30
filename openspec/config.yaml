@@ -1,0 +1,19 @@
+schema: spec-driven
+
+context: |
+  Língua da documentação: português (o conteúdo do site é em espanhol).
+  Propósito: site estático de vendas do produto digital "Código Divino" (material de estudo
+  bíblico em espanhol: bosquejos, estudos versículo por versículo, devocionais e bônus),
+  da marca "Jesús nos Guía", operado pela Vínculo Digital. A venda e a entrega acontecem
+  no checkout da Hotmart; o site só apresenta a oferta, mede visitas/cliques e publica as
+  páginas legais exigidas (Política de Privacidad, Términos de Servicio, Eliminación de Datos).
+  Stack: HTML/CSS/JS estático em app/ (sem framework, sem build), servido por nginx:alpine
+  via Dockerfile (nginx.conf com fallback para /index.html). Páginas legais geradas por
+  tools/legal/gen.sh a partir de tools/legal/*.body.html.
+  Integrações no navegador: Meta Pixel (PageView), gravação de eventos na tabela
+  cd_tracking do Supabase via REST com chave anon pública, link de checkout Hotmart.
+  Papéis: visitante (público vindo de anúncios/redes), comprador (Hotmart), operador
+  (Vínculo Digital) que lê as estatísticas no Supabase.
+  Cuidados: não escrever chave, token ou ID de pixel na documentação; não copiar
+  dados pessoais (depoimentos, contatos). Página principal é app/index.html;
+  app/landing-v2.html e app/v3/index.html são variantes publicadas sem links legais reais.
