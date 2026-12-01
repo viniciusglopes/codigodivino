@@ -1,0 +1,19 @@
+schema: spec-driven
+
+context: |
+  Propósito: site estático de vendas do produto digital "Código Divino" (ebooks bíblicos
+  versículo por versículo + bônus), em espanhol, para público cristão da América Latina.
+  A compra acontece fora do site, no checkout da Hotmart. O site também publica as páginas
+  legais (privacidade, termos e eliminação de dados) exigidas pela Meta para as contas
+  "Jesús nos Guía" no Instagram/Facebook.
+  Stack: HTML/CSS/JS puro (sem build, sem framework), servido por nginx:alpine em Docker
+  (Dockerfile copia app/ para a raiz do nginx; nginx.conf faz fallback para /index.html e
+  cache de 30 dias para estáticos). Páginas legais geradas por tools/legal/gen.sh a partir
+  de tools/legal/*.body.html.
+  Integrações no navegador: Meta Pixel (PageView), tabela cd_tracking num projeto Supabase
+  (POST REST com chave anônima pública) para pageview e clique em CTA, links de checkout Hotmart.
+  Papéis: visitante (lê a landing e clica para comprar); dono do site (Vinicius) que edita
+  HTML e faz deploy. Não há login, backend próprio nem banco próprio neste repositório.
+  Cuidados: nunca copiar para a documentação chaves, IDs de pixel, e-mails ou URLs de projeto;
+  citar só nomes. Páginas legais: editar o .body.html e rodar gen.sh, não o HTML gerado.
+  Documentação em português; conteúdo do site em espanhol.
