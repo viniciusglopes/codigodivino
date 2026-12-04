@@ -1,0 +1,4 @@
+# STATUS do OpenSpec — codigodivino
+
+- 03/12/2026: openspec criado pela rotina noturna. Specs iniciais: landing-vendas, rastreamento-visitas, paginas-legais (código da master até 83ea334).
+- 04/12/2026: sem commits novos na master; openspec recriado na master a partir da branch noturna de 03/12 (não mesclada) e landing-vendas corrigida (FAQ nas três versões; links legais da v2/v3 apontam para #).
