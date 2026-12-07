@@ -1,0 +1,19 @@
+schema: spec-driven
+
+context: |
+  Propósito: site de vendas (landing page) do infoproduto digital "Código Divino",
+  material bíblico em PDF vendido em espanhol para o público hispano (marca
+  "Jesús nos Guía"). A compra acontece fora do site, no checkout da Hotmart.
+  Stack: HTML/CSS/JS estático puro, sem build e sem framework. Servido por
+  nginx:alpine em container Docker (Dockerfile copia app/ para a raiz do nginx).
+  Páginas: / (landing principal), /landing-v2.html (variante antiga), /v3/
+  (variante de funil), /privacidad/, /terminos/, /eliminacion-de-datos/.
+  As páginas legais são geradas por tools/legal/gen.sh a partir de
+  tools/legal/*.body.html.
+  Medição: Meta Pixel (PageView; identificador no código a conferir) e gravação de eventos na tabela Supabase
+  cd_tracking via REST, com a chave pública anon embutida no HTML.
+  Papéis: visitante anônimo (lê e clica em comprar); dono (Vinicius) publica
+  alterando os arquivos estáticos. Não há login nem área logada.
+  Cuidados: textos do site em espanhol; a documentação em português. Nunca
+  copiar chave, ID de pixel, e-mail ou outro dado pessoal para as specs.
+  A tabela cd_tracking recebe INSERT público, então a RLS dela é a única barreira.
