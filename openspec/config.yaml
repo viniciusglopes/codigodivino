@@ -1,0 +1,29 @@
+schema: spec-driven
+
+context: |
+  Propósito: site de venda do Código Divino (marca Jesús nos Guía, operado pela
+  Vínculo Digital), material digital de estudo bíblico em espanhol para a América
+  Latina. A compra acontece fora do site, no checkout da Hotmart.
+  Domínio citado no código: jesusnosguia.com.
+
+  Stack: HTML, CSS e JavaScript estáticos, sem framework e sem build.
+  Imagem Docker nginx:alpine serve a pasta app/. Rastreamento próprio por REST do
+  Supabase (tabela cd_tracking) e código do Pixel da Meta.
+
+  Estrutura:
+  - app/index.html: página principal
+  - app/v3/index.html: variação da página de venda
+  - app/landing-v2.html: cópia da principal, com rodapé antigo
+  - app/privacidad, app/terminos, app/eliminacion-de-datos: páginas legais geradas
+  - tools/legal: corpos e gerador (gen.sh) das páginas legais
+  - app/Home_files: imagens e sobras de uma versão anterior salva do navegador
+
+  Papéis: só visitante anônimo. Não há login, painel nem backend neste repositório.
+
+  Cuidados:
+  - Documentação em português; textos do site em espanhol.
+  - Preço e link de checkout estão repetidos em vários pontos de cada página.
+  - Página legal se edita em tools/legal/*.body.html e se gera com gen.sh.
+  - A chave do Supabase no HTML é pública (papel anon); a proteção da tabela
+    depende das políticas do banco, que não estão neste repositório.
+  - Nunca escrever chave, token ou dado pessoal na documentação.
