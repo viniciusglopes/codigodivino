@@ -1,0 +1,30 @@
+schema: spec-driven
+context: |
+  ## Código Divino (Jesús nos Guía)
+  Site estático de venda de um pacote digital de estudo bíblico em espanhol (5 materiais
+  principais + 5 bônus), no domínio jesusnosguia.com. O público é cristão de língua espanhola
+  na América Latina. O site só apresenta a oferta e leva ao checkout: pagamento e entrega
+  acontecem na Hotmart, fora deste repositório.
+
+  ## Tech Stack
+  - **Frontend**: HTML, CSS e JavaScript escritos à mão, um arquivo por página, sem framework,
+    sem build e sem package.json
+  - **Servidor**: nginx (imagem `nginx:alpine`) com `nginx.conf` próprio, porta 80, via `Dockerfile`
+  - **Medição**: tabela `cd_tracking` no Supabase, gravada direto do navegador pela API REST, e
+    Píxel da Meta
+  - **Pagamento**: checkout externo da Hotmart
+  - **Páginas legais**: geradas por `tools/legal/gen.sh` a partir de `tools/legal/*.body.html`
+
+  ## Papéis
+  - **visitante**: navega sem login e clica para comprar
+  - Não existe login, painel nem área administrativa neste repositório
+
+  ## Cuidados
+  - Documentação em português; os textos do site são em espanhol.
+  - A pasta `app/` inteira é publicada: nada interno pode ser colocado nela.
+  - Preço, link de checkout e script de medição estão repetidos em cada landing
+    (`index.html`, `landing-v2.html`, `v3/index.html`). Mudou em uma, conferir as outras.
+  - Página legal se edita no `.body.html` e se regenera; editar o HTML em `app/` se perde.
+  - A chave do Supabase usada na medição fica visível no navegador. A proteção depende das
+    regras de acesso da tabela, que não estão versionadas aqui. Nunca copiar a chave para a
+    documentação.

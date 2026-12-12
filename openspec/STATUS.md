@@ -1,0 +1,25 @@
+# Status do Código Divino
+
+> Atualizado em 12/12/2026 (rotina noturna OpenSpec), conferido contra a `master` (`83ea334`) só
+> pelo código. "Na master" não garante que esteja publicado.
+
+## Funcionalidades
+
+| Funcionalidade | Status | Referência |
+|---|---|---|
+| Landing principal em `/` (e cópia `/landing-v2.html`) | na `master` | `specs/landing-vendas` |
+| Landing v3 em `/v3/` | na `master` | `specs/landing-v3` |
+| Medição de visitas e cliques (`cd_tracking`) e Píxel da Meta | na `master`; recebimento não conferido | `specs/rastreamento` |
+| Páginas legais em espanhol com e-mail de contato | na `master` | `specs/paginas-legais` |
+| Contêiner nginx | na `master` | `specs/hospedagem` |
+
+## Pontos a conferir
+
+- O identificador do Píxel da Meta contém letras nas três landings; identificadores de Píxel são numéricos.
+- Links legais de `/v3/` e `/landing-v2.html` não têm destino (`#`).
+- A v3 anuncia audiobook em MP3 e acesso vitalício, que a landing principal não cita, com o mesmo checkout.
+- As regras de acesso da tabela `cd_tracking` não estão versionadas neste repositório.
+
+## Histórico
+
+- 12/12/2026: criação da pasta `openspec/` com 5 specs, `config.yaml` e este status.
