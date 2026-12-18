@@ -1,0 +1,22 @@
+schema: spec-driven
+
+context: |
+  Idioma da documentação: português (pt-BR). O site em si é em espanhol (lang="es").
+  Propósito: site estático de vendas do "Código Divino" (marca Jesús nos Guía), material
+  digital de estudo bíblico vendido por USD 6,90 via checkout Hotmart. Inclui páginas legais
+  (privacidade, termos, eliminação de dados) exigidas por Meta/Hotmart.
+  Stack: HTML/CSS/JS puro, sem build nem framework. Servido por nginx:alpine em Docker
+  (Dockerfile copia app/ para o docroot; nginx.conf faz fallback para /index.html, gzip e
+  cache de 30 dias em estáticos). Páginas legais geradas por tools/legal/gen.sh a partir de
+  tools/legal/*.body.html.
+  Integrações no navegador: Meta Pixel (PageView), Supabase REST (tabela cd_tracking, eventos
+  pageview e cta_click com chave pública anon embutida no HTML), Google Fonts, Hotmart (link).
+  Papéis: visitante (lead vindo de anúncio/Instagram) e o dono (Vinicius), que publica.
+  Cuidados: não há backend próprio; segurança da cd_tracking depende do RLS no Supabase
+  (não verificável neste repositório). Páginas legais devem ser editadas nos .body.html e
+  regeneradas com gen.sh, não direto em app/. Nunca copiar chaves para a documentação.
+
+rules:
+  specs:
+    - Escrever em português, descrevendo o comportamento atual confirmado no código
+    - Citar só nomes de variáveis/tabelas, nunca valores de chaves
