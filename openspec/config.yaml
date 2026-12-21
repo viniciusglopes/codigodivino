@@ -1,0 +1,32 @@
+schema: spec-driven
+
+context: |
+  Idioma: toda a documentação em português. Os textos do site são em espanhol.
+
+  Propósito: site estático do Código Divino (marca Jesús nos Guía, jesusnosguia.com),
+  que vende em espanhol um material digital de estudo bíblico. O pagamento e a entrega
+  acontecem na Hotmart, fora deste repositório.
+
+  Stack: HTML, CSS e JavaScript puros, com estilo e script dentro de cada página; sem
+  framework, sem build e sem testes automatizados. Imagem Docker nginx:alpine (porta 80).
+  As páginas legais são geradas por script shell (tools/legal/gen.sh).
+
+  Integrações no navegador: checkout da Hotmart (link), Supabase REST (tabela cd_tracking),
+  Pixel da Meta e Google Fonts. Não há servidor de aplicação próprio.
+
+  Papéis: só o visitante anônimo. Não há login, painel nem área administrativa aqui.
+
+  Estrutura: app/ é a raiz pública inteira. app/index.html é a página principal,
+  app/landing-v2.html e app/v3/index.html são versões alternativas, e
+  app/Home_files/ guarda imagens e restos da exportação da página original.
+
+  Cuidados:
+  - Tudo em app/ fica público. Nunca colocar segredo nem material pago nessa pasta.
+  - Preço, link de checkout e código de medição estão repetidos em cada página de venda.
+  - Páginas legais: editar tools/legal/*.body.html e rodar o gerador, nunca o HTML final.
+  - A definição da tabela cd_tracking e suas políticas de acesso não estão no repositório.
+
+rules:
+  specs:
+    - Descrever o comportamento atual confirmado no código, não planos
+    - Citar apenas o nome de variáveis e chaves, nunca o valor
