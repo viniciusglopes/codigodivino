@@ -1,0 +1,17 @@
+schema: spec-driven
+
+context: |
+  Propósito: site estático de vendas do infoproduto digital "Código Divino" (marca
+  "Jesús nos Guía", empresa VINCULO DIGITAL LTDA), voltado ao público hispânico
+  (América Latina). A página de vendas leva o visitante ao checkout da Hotmart.
+  Todo o conteúdo do site está em espanhol; a documentação OpenSpec é em português.
+  Stack: HTML/CSS/JS puros (sem build, sem framework) em app/; servidos por nginx:alpine
+  via Dockerfile. Páginas legais geradas pelo script tools/legal/gen.sh a partir dos
+  corpos em tools/legal/*.body.html.
+  Integrações no navegador: Meta Pixel (PageView) e gravação de eventos na tabela
+  cd_tracking de um projeto Supabase via REST com chave anônima pública.
+  Papéis: visitante anônimo (único usuário do site); compra, pagamento e entrega
+  acontecem fora deste repositório (Hotmart).
+  Cuidados: nunca copiar a chave do Supabase, o ID do Pixel, e-mail de contato ou dados
+  de depoimentos para a documentação; o site não tem backend próprio; o fallback do nginx
+  serve index.html para qualquer caminho inexistente.
