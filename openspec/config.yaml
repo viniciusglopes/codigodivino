@@ -1,0 +1,20 @@
+schema: spec-driven
+
+context: |
+  Propósito: site estático de vendas do "Código Divino" (marca Jesús nos Guía, domínio
+  jesusnosguia.com), material digital de estudo bíblico em espanhol vendido pela Hotmart.
+  Projeto operado pela Vínculo Digital (Vinicius).
+  Stack: HTML/CSS/JS puros em app/, servidos por nginx:alpine (Dockerfile + nginx.conf).
+  Sem backend próprio. Métricas: Meta Pixel (PageView) e insert direto via REST do Supabase
+  na tabela cd_tracking (eventos pageview e cta_click). Checkout: link externo da Hotmart.
+  Páginas legais (privacidad, terminos, eliminacion-de-datos) são geradas por
+  tools/legal/gen.sh a partir de tools/legal/*.body.html.
+  Papéis: visitante (público, sem login); Vinicius (dono, edita e publica).
+  Cuidados: idioma do conteúdo é espanhol, documentação em português; nunca copiar a chave
+  do Supabase, o id do Pixel ou e-mails para a documentação; nomes/fotos de depoimentos não
+  vão para a doc; preço e link de checkout mudam com frequência, conferir no HTML.
+
+rules:
+  specs:
+    - Escrever em português, descrevendo o comportamento atual do código
+    - Citar só nomes de variáveis/tabelas, nunca valores de chaves
